@@ -60,10 +60,12 @@ dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .dw{display:flex;gap:1.25rem;align-items:flex-start}
 #box{flex:1;min-width:0}
 dialog.vid{width:min(96vw,1440px)}
-#vinfo{position:relative;flex:none;width:clamp(230px,22vw,300px);padding:1rem 1.15rem;border-radius:.9rem;background:#fff;color:#1c2330;font-size:.95rem;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-#vinfo::before{content:"";position:absolute;left:-.5rem;top:1.4rem;width:1rem;height:1rem;background:#fff;rotate:45deg;border-radius:2px}
-#vinfo strong{display:block;margin-bottom:.4rem;font-size:1.05rem;line-height:1.3}
-@media(max-width:900px){.dw{flex-direction:column;align-items:stretch;gap:1rem;width:100%}#box{flex:none}#vinfo{width:100%}#vinfo::before{left:1.5rem;top:-.5rem}}
+#vinfo{flex:none;width:clamp(230px,22vw,300px);margin-top:.3rem;padding:.25rem 0 .25rem 1.4rem;border-left:2px solid #8FA0FF;color:#b7c0cc;font-size:.95rem;line-height:1.6}
+#vinfo small{display:block;margin-bottom:.65rem;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8FA0FF}
+#vinfo strong{display:block;margin-bottom:.85rem;font:700 1.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:-.01em;color:#E9ECF1}
+#vinfo p+p{margin-top:.65rem}
+#vinfo p:last-child{color:#E9ECF1}
+@media(max-width:900px){.dw{flex-direction:column;align-items:stretch;gap:1rem;width:100%}#box{flex:none}#vinfo{width:100%;margin-top:0}}
 .x{position:absolute;top:-2.75rem;right:0;font:inherit;font-weight:600;background:none;border:0;color:#fff;cursor:pointer}
 .pv,.nx{position:absolute;top:50%;translate:0 -50%;width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.6rem;cursor:pointer}
 .pv{left:.5rem}.nx{right:.5rem}
@@ -244,7 +246,7 @@ document.addEventListener("click",e=>{
   const d=e.target.closest("[data-d]");
   if(d){photo(idx+ +d.dataset.d);return}
   const v=e.target.closest("[data-v]");
-  if(v){const u=embed(V[v.dataset.v].url);if(u){const w=V[v.dataset.v];box.innerHTML=`<iframe src="${u}" allow="autoplay; fullscreen" allowfullscreen title="${w.t}"></iframe>`;$("#vinfo").innerHTML=`<strong>${w.t}</strong>${w.info||w.d}`;$("#vinfo").hidden=!(w.info||w.d);dlg.classList.remove("nav");dlg.classList.add("vid");dlg.showModal()}return}
+  if(v){const u=embed(V[v.dataset.v].url);if(u){const w=V[v.dataset.v];box.innerHTML=`<iframe src="${u}" allow="autoplay; fullscreen" allowfullscreen title="${w.t}"></iframe>`;$("#vinfo").innerHTML=`<small>Sobre o projeto</small><strong>${w.t}</strong>`+(w.info||w.d).split("<br>").map(x=>`<p>${x}</p>`).join("");$("#vinfo").hidden=!(w.info||w.d);dlg.classList.remove("nav");dlg.classList.add("vid");dlg.showModal()}return}
   if(e.target===dlg||e.target.closest(".x"))dlg.close();
 });
 addEventListener("keydown",e=>{if(dlg.open&&dlg.classList.contains("nav")){if(e.key=="ArrowRight")photo(idx+1);if(e.key=="ArrowLeft")photo(idx-1)}});
