@@ -51,6 +51,7 @@ button.m{cursor:pointer}
 .bd{position:absolute;left:.75rem;bottom:.75rem;padding:.2rem .75rem;border-radius:999px;background:var(--acc);color:var(--on);font:600 .85rem "Instrument Sans",sans-serif}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
 .vgrid .m{width:100%;aspect-ratio:9/16}
+.vgrid.hz{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 dialog.vert{width:fit-content;max-width:94vw}
 dialog.vert iframe{width:auto;height:min(86vh,calc(94vw*16/9));aspect-ratio:9/16}
 .grid{columns:3 280px;column-gap:1rem}
@@ -200,7 +201,8 @@ alb("Elisa Soares","Formatura","Formatura","fotos/elisa-soares",22,9),
 const V=[
 {url:"https://www.youtube.com/watch?v=ZGKhp0nT9rg",thumb:"fotos/videos/chale-243.jpg",t:"Chalé 243 — Bibiana Petek",d:"Edição e finalização: Vick Vianna",info:"Projeto Chalé 243 da Bibiana Petek, foi um final de semana de captação em Canela/RS.<br>As imagens são de Vick Vianna, Fernando Martins, e João Pedro Santos.<br>Edição e finalização: Vick Vianna"},
 {url:"https://vimeo.com/484561688",thumb:"fotos/videos/sthil.jpg",t:"Sthil",d:"Edição e finalização: Vick Vianna",info:"Edição feita para Sthil através da empresa Eyxo Content Co."},
-{serie:["https://vimeo.com/814098157","https://vimeo.com/814098085","https://vimeo.com/814097843","https://vimeo.com/814096645"],t:"INSTITUTO CALDEIRA",d:"Edição e finalização: Vick Vianna"}
+{serie:["https://vimeo.com/814098157","https://vimeo.com/814098085","https://vimeo.com/814097843","https://vimeo.com/814096645"],t:"INSTITUTO CALDEIRA",d:"Edição e finalização: Vick Vianna"},
+{serie:["https://vimeo.com/651571253","https://vimeo.com/651571179","https://vimeo.com/651571099"],thumb:"fotos/videos/tiktok.jpg",t:"TikTok",d:"Animação e Edição: Vick Vianna"}
 ];
 /* ===== FIM ===== */
 
@@ -242,7 +244,8 @@ function covers(cat){CD=A.map((a,i)=>[a,i]).filter(([a])=>!cat||a.cat===cat);
 $("#chips").innerHTML=["Todos",...new Set(A.map(a=>a.cat))].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${i?c:""}">${c}</button>`).join("");
 covers("");
 
-const vt=(u,fn)=>{if(/vimeo\.com/.test(u))fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent(u)).then(r=>r.json()).then(d=>fn(d.thumbnail_url)).catch(()=>{})};
+const DIM={},vert=u=>{const d=DIM[u];return !d||d[1]>=d[0]};
+const vt=(u,fn)=>{if(/vimeo\.com/.test(u))fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent(u)).then(r=>r.json()).then(d=>{DIM[u]=[d.width,d.height];fn(d.thumbnail_url,d)}).catch(()=>{})};
 $("#vids").innerHTML=V.map((v,i)=>{
 if(v.serie)return`<article><a class="m vd" href="#serie-${i}" aria-label="Abrir série: ${v.t}"><div class="sc" style="width:100%;height:100%">${v.thumb?`<img src="${v.thumb}" alt="" style="grid-column:1/-1">`:v.serie.map((u,j)=>`<i data-st="${i}-${j}"></i>`).join("")}</div><b class="bd">${v.serie.length} vídeos</b></a><h3>${v.t}</h3><p>${v.d}</p></article>`;
 const t=v.thumb||(yt(v.url)?`https://i.ytimg.com/vi/${yt(v.url)}/hqdefault.jpg`:"");
@@ -256,7 +259,7 @@ function route(){
   $("#home").hidden=!!(a||sr);$("#galeria").hidden=!a;$("#serie").hidden=!sr;fit();document.body.classList.toggle("on-home",!(a||sr));
   if(sr){$("#st").textContent=sr.t;$("#sd").textContent=sr.d;
     $("#sv").innerHTML=sr.serie.map((u,j)=>`<button class="m v" data-sv="${si}-${j}" aria-label="Assistir vídeo ${j+1} de ${sr.serie.length}"><span></span></button>`).join("");
-    sr.serie.forEach((u,j)=>vt(u,src=>{const e=$(`[data-sv="${si}-${j}"]`);if(e)e.innerHTML=`<img src="${src}" alt="" loading="lazy">`}));
+    sr.serie.forEach((u,j)=>vt(u,(src,d)=>{const e=$(`[data-sv="${si}-${j}"]`);if(!e)return;e.innerHTML=`<img src="${src}" alt="" loading="lazy">`;if(d&&d.width&&d.height){e.style.aspectRatio=d.width+"/"+d.height;$("#sv").classList.toggle("hz",d.width>d.height)}}));
     scrollTo(0,0)}
   if(a){cur=a.fotos;$("#gt").textContent=a.t;$("#gd").textContent=a.d;
     $("#gp").innerHTML=a.fotos.map((s,j)=>`<button class="m" ${s?"":`style="aspect-ratio:${R[j%6]}"`} data-j="${j}" aria-label="Ampliar foto ${j+1}">${img(s,a.t+" — foto "+(j+1))}</button>`).join("");
@@ -274,7 +277,7 @@ document.addEventListener("click",e=>{
   const d=e.target.closest("[data-d]");
   if(d){photo(idx+ +d.dataset.d);return}
   const sv=e.target.closest("[data-sv]");
-  if(sv){const [k,j]=sv.dataset.sv.split("-"),u=embed(V[k].serie[j]);if(u){box.innerHTML=`<iframe src="${u}" allow="autoplay; fullscreen" allowfullscreen title="${V[k].t} — vídeo ${+j+1}"></iframe>`;$("#vinfo").hidden=true;dlg.classList.remove("nav","vid");dlg.classList.add("vert");dlg.showModal()}return}
+  if(sv){const [k,j]=sv.dataset.sv.split("-"),u=embed(V[k].serie[j]);if(u){box.innerHTML=`<iframe src="${u}" allow="autoplay; fullscreen" allowfullscreen title="${V[k].t} — vídeo ${+j+1}"></iframe>`;$("#vinfo").hidden=true;dlg.classList.remove("nav","vid","vert");if(vert(V[k].serie[j]))dlg.classList.add("vert");dlg.showModal()}return}
   const v=e.target.closest("[data-v]");
   if(v){const u=embed(V[v.dataset.v].url);if(u){const w=V[v.dataset.v];box.innerHTML=`<iframe src="${u}" allow="autoplay; fullscreen" allowfullscreen title="${w.t}"></iframe>`;$("#vinfo").innerHTML=`<small>Sobre o projeto</small><strong>${w.t}</strong>`+(w.info||w.d).split("<br>").map(x=>`<p>${x}</p>`).join("");$("#vinfo").hidden=!(w.info||w.d);dlg.classList.remove("nav","vert");dlg.classList.add("vid");dlg.showModal()}return}
   if(e.target===dlg||e.target.closest(".x"))dlg.close();
