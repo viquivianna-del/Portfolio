@@ -208,7 +208,11 @@ function fit(){
   g.innerHTML=CD.slice(0,shown).map(([a,i])=>card(a,i,false)).join("");
   b.hidden=N<=shown;b.textContent="Mostrar mais";
 }
-function covers(cat){CD=A.map((a,i)=>[a,i]).filter(([a])=>!cat||a.cat===cat);shown=BLOCO;fit()}
+/* Álbuns fixados no começo da aba "Todos", nesta ordem (use o título exato do álbum). */
+const FIXOS=["Anitta","Elisa Soares","4am Culture"];
+function covers(cat){CD=A.map((a,i)=>[a,i]).filter(([a])=>!cat||a.cat===cat);
+  if(!cat){const p=t=>{const k=FIXOS.indexOf(t);return k<0?FIXOS.length:k};CD=CD.map((x,j)=>[x,j]).sort((u,v)=>p(u[0][0].t)-p(v[0][0].t)||u[1]-v[1]).map(x=>x[0])}
+  shown=BLOCO;fit()}
 $("#chips").innerHTML=["Todos",...new Set(A.map(a=>a.cat))].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${i?c:""}">${c}</button>`).join("");
 covers("");
 
