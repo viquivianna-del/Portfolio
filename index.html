@@ -139,6 +139,7 @@ body.on-home nav a{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase
   <h2>Vídeo</h2>
   <p class="lead">Clique para assistir sem sair do site.</p>
   <div class="cards" id="vids"></div>
+  <div class="more"><button id="morev" hidden>Mostrar mais</button></div>
 </div></section>
 
 <section id="sobre"><div class="wrap about">
@@ -248,14 +249,21 @@ $("#chips").innerHTML=["Todos",...new Set(A.map(a=>a.cat))].map((c,i)=>`<button 
 covers("");
 
 const DIM={},vert=u=>{const d=DIM[u];return !d||d[1]>=d[0]};
-const vt=(u,fn)=>{if(/vimeo\.com/.test(u))fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent(u)).then(r=>r.json()).then(d=>{DIM[u]=[d.width,d.height];fn(d.thumbnail_url,d)}).catch(()=>{})};
-$("#vids").innerHTML=V.map((v,i)=>{
+const TH={};
+const vt=(u,fn)=>{if(!/vimeo\.com/.test(u))return;(TH[u]=TH[u]||fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent(u)).then(r=>r.json()).then(d=>{DIM[u]=[d.width,d.height];return d}).catch(()=>null)).then(d=>d&&fn(d.thumbnail_url,d))};
+/* Vídeos: mesmo esquema das fotos — 6 por vez (2 linhas de 3) e "Mostrar mais" para os seguintes. */
+let shownV=BLOCO;
+function renderV(){
+$("#vids").innerHTML=V.slice(0,shownV).map((v,i)=>{
 if(v.serie)return`<article><a class="m vd" href="#serie-${i}" aria-label="Abrir série: ${v.t}"><div class="sc" style="width:100%;height:100%;--n:${v.serie.length}">${v.thumb?`<img src="${v.thumb}" alt="" style="grid-column:1/-1">`:v.serie.map((u,j)=>`<i data-st="${i}-${j}"></i>`).join("")}</div><b class="bd">${v.serie.length} vídeos</b></a><h3>${v.t}</h3><p>${v.d}</p></article>`;
 const t=v.thumb||(yt(v.url)?`https://i.ytimg.com/vi/${yt(v.url)}/hqdefault.jpg`:"");
 return`<article><button class="m vd${v.url?" v":""}" data-v="${i}" aria-label="Assistir: ${v.t}">${t?`<img src="${t}" alt="" loading="lazy">`:`<span>Seu vídeo aqui</span>`}</button><h3>${v.t}</h3><p>${v.d}</p></article>`}).join("");
-V.forEach((v,i)=>{
+$("#morev").hidden=V.length<=shownV;
+V.slice(0,shownV).forEach((v,i)=>{
  if(v.serie){if(!v.thumb)v.serie.forEach((u,j)=>vt(u,src=>{const e=$(`[data-st="${i}-${j}"]`);if(e)e.innerHTML=`<img src="${src}" alt="" loading="lazy">`}));return}
- if(!v.thumb)vt(v.url,src=>{$(`[data-v="${i}"]`).innerHTML=`<img src="${src}" alt="" loading="lazy">`})});
+ if(!v.thumb)vt(v.url,src=>{const e=$(`[data-v="${i}"]`);if(e)e.innerHTML=`<img src="${src}" alt="" loading="lazy">`})})}
+$("#morev").onclick=()=>{shownV+=BLOCO;renderV()};
+renderV();
 
 function route(){
   const m=location.hash.match(/^#album-(\d+)$/),a=m&&A[m[1]],m2=location.hash.match(/^#serie-(\d+)$/),sr=m2&&V[m2[1]]&&V[m2[1]].serie?V[m2[1]]:null,si=sr?+m2[1]:-1;
