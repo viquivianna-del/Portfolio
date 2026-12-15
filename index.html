@@ -236,7 +236,7 @@ function addSlide(src){const i=H.push(src)-1;
 function probe(i){if(i>=D.length)return;const m=new Image();m.onload=()=>{addSlide(D[i]);probe(i+1)};m.onerror=()=>{if(!i)A.map(a=>a.cover).filter(Boolean).forEach(addSlide)};m.src=D[i]}
 probe(0);
 function show(n){if(H.length<2)return;hs=(n+H.length)%H.length;document.querySelectorAll(".sl").forEach((e,i)=>e.classList.toggle("on",i==hs));document.querySelectorAll("#dots button").forEach((b,i)=>b.setAttribute("aria-current",i==hs))}
-function play(){clearInterval(ht);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)ht=setInterval(()=>show(hs+1),5500)}
+function play(){clearInterval(ht);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)ht=setInterval(()=>show(hs+1),3000)}
 play();
 $("#more").onclick=()=>{shown+=BLOCO;fit()};
 $("#less").onclick=()=>{shown=BLOCO;fit();$("#fotografia").scrollIntoView()};
