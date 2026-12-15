@@ -241,21 +241,21 @@ $("#more").onclick=()=>{shown+=BLOCO;fit()};
 $("#less").onclick=()=>{shown=BLOCO;fit();$("#fotografia").scrollIntoView()};
 $("#dots").addEventListener("click",e=>{const h=e.target.closest("[data-h]");if(h){show(+h.dataset.h);play()}});
 
-const BLOCO=6;let shown=BLOCO,CD=[];
+const BLOCO=6;let shown=BLOCO,CD=[],tudo=false;
 function card(a,i,ghost){return `<article${ghost?' aria-hidden="true"':''}><a class="m" href="#album-${i}"${ghost?' tabindex="-1"':''} aria-label="Abrir álbum: ${a.t}">${img(a.cover,a.t)}</a><h3>${a.t}</h3><p>${a.d}</p></article>`}
-/* Cada aba mostra até 6 álbuns por vez; "Mostrar mais" revela o próximo bloco de 6. */
+/* "Todos" mostra 6 álbuns por vez ("Mostrar mais" / "Mostrar menos"); as abas de categoria mostram todos os álbuns de uma vez. */
 
 function fit(){
   if($("#home").hidden)return;
   const g=$("#covers"),b=$("#more"),N=CD.length;
-  g.innerHTML=CD.slice(0,shown).map(([a,i])=>card(a,i,false)).join("");
-  b.hidden=N<=shown;$("#less").hidden=shown<=BLOCO;
+  g.innerHTML=(tudo?CD:CD.slice(0,shown)).map(([a,i])=>card(a,i,false)).join("");
+  b.hidden=tudo||N<=shown;$("#less").hidden=tudo||shown<=BLOCO;
 }
 /* Álbuns fixados no começo da aba "Todos", nesta ordem (use o título exato do álbum). */
 const FIXOS=["Anitta","Elisa Soares","4am Culture"];
 function covers(cat){CD=A.map((a,i)=>[a,i]).filter(([a])=>!cat||a.cat===cat);
   if(!cat){const p=t=>{const k=FIXOS.indexOf(t);return k<0?FIXOS.length:k};CD=CD.map((x,j)=>[x,j]).sort((u,v)=>p(u[0][0].t)-p(v[0][0].t)||u[1]-v[1]).map(x=>x[0])}
-  shown=BLOCO;fit()}
+  tudo=!!cat;shown=BLOCO;fit()}
 $("#chips").innerHTML=["Todos",...new Set(A.map(a=>a.cat))].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${i?c:""}">${c}</button>`).join("");
 covers("");
 
