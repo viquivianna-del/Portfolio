@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EDEFF2;--ink:#131B26;--mute:#566070;--line:#CDD2D9;--acc:#2540E8;--on:#fff;--p1:#C9D0DA;--p2:#AEB8C6}
-@media(prefers-color-scheme:dark){:root{--bg:#10151C;--ink:#E9ECF1;--mute:#98A2B1;--line:#2A323D;--acc:#8FA0FF;--on:#10151C;--p1:#1C2430;--p2:#2A3544}}
+:root{--bg:#F4EEE4;--ink:#2B1D12;--mute:#7A6552;--line:#DCCFBA;--acc:#B5440F;--on:#fff;--p1:#E4D6C0;--p2:#D6C3A6;--d-acc:#F0763F;--d-mute:#B7A590;--d-ink:#F4EEE4}
+@media(prefers-color-scheme:dark){:root{--bg:#1B1410;--ink:#F4EEE4;--mute:#B7A590;--line:#3A2B20;--acc:#F0763F;--on:#1B1410;--p1:#2B1F18;--p2:#3A2B20}}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -76,11 +76,11 @@ dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .dw{display:flex;gap:1.25rem;align-items:flex-start}
 #box{flex:1;min-width:0}
 dialog.vid{width:min(96vw,1440px)}
-#vinfo{flex:none;width:clamp(230px,22vw,300px);margin-top:.3rem;padding:.25rem 0 .25rem 1.4rem;border-left:2px solid #8FA0FF;color:#b7c0cc;font-size:.95rem;line-height:1.6}
-#vinfo small{display:block;margin-bottom:.65rem;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8FA0FF}
-#vinfo strong{display:block;margin-bottom:.85rem;font:700 1.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:-.01em;color:#E9ECF1}
+#vinfo{flex:none;width:clamp(230px,22vw,300px);margin-top:.3rem;padding:.25rem 0 .25rem 1.4rem;border-left:2px solid var(--d-acc);color:var(--d-mute);font-size:.95rem;line-height:1.6}
+#vinfo small{display:block;margin-bottom:.65rem;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--d-acc)}
+#vinfo strong{display:block;margin-bottom:.85rem;font:700 1.4rem/1.2 "Instrument Sans",sans-serif;letter-spacing:-.01em;color:var(--d-ink)}
 #vinfo p+p{margin-top:.65rem}
-#vinfo p:last-child{color:#E9ECF1}
+#vinfo p:last-child{color:var(--d-ink)}
 @media(max-width:900px){.dw{flex-direction:column;align-items:stretch;gap:1rem;width:100%}#box{flex:none}#vinfo{width:100%;margin-top:0}}
 .x{position:absolute;top:-2.75rem;right:0;font:inherit;font-weight:600;background:none;border:0;color:#fff;cursor:pointer}
 .pv,.nx{position:absolute;top:50%;translate:0 -50%;width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.6rem;cursor:pointer}
@@ -109,7 +109,7 @@ body.on-home nav a{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase
 #waf{position:fixed;right:1rem;bottom:1rem;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem;max-width:calc(100vw - 2rem)}
 .wa-bub{display:flex;gap:.75rem;align-items:flex-start;max-width:17rem;padding:.8rem 1rem;border-radius:.75rem;background:#fff;color:#1c2330;font-size:.95rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none}
 .wa-bub.show{opacity:1;transform:none;pointer-events:auto}
-.wa-bub button{flex:none;border:0;background:none;color:#566070;font:inherit;font-size:1rem;line-height:1;padding:.15rem;cursor:pointer}
+.wa-bub button{flex:none;border:0;background:none;color:#7A6552;font:inherit;font-size:1rem;line-height:1;padding:.15rem;cursor:pointer}
 .wa-btn{display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .2s}
 .wa-btn:hover{transform:scale(1.08)}
 .wa-btn svg{width:2rem;height:2rem}
