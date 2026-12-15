@@ -35,7 +35,7 @@ button.m{cursor:pointer}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .chips button{font:inherit;font-weight:600;padding:.45rem 1rem;border:1.5px solid var(--line);border-radius:999px;background:none;color:inherit;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.more{display:flex;justify-content:center;margin-top:2rem}
+.more{display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
 .more button{font:inherit;font-weight:600;padding:.6rem 1.5rem;border:1.5px solid var(--line);border-radius:999px;background:none;color:inherit;cursor:pointer}
 .more button:hover{border-color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.75rem 1rem}
@@ -132,14 +132,14 @@ body.on-home nav a{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase
   <p class="lead">Conheça mais do meu trabalho</p>
   <div class="chips" id="chips"></div>
   <div class="cards" id="covers"></div>
-  <div class="more"><button id="more" hidden>Mostrar mais</button></div>
+  <div class="more"><button id="more" hidden>Mostrar mais</button><button id="less" hidden>Mostrar menos</button></div>
 </div></section>
 
 <section id="video"><div class="wrap">
   <h2>Vídeo</h2>
   <p class="lead">Clique para assistir sem sair do site.</p>
   <div class="cards" id="vids"></div>
-  <div class="more"><button id="morev" hidden>Mostrar mais</button></div>
+  <div class="more"><button id="morev" hidden>Mostrar mais</button><button id="lessv" hidden>Mostrar menos</button></div>
 </div></section>
 
 <section id="sobre"><div class="wrap about">
@@ -229,6 +229,7 @@ function show(n){if(H.length<2)return;hs=(n+H.length)%H.length;document.querySel
 function play(){clearInterval(ht);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)ht=setInterval(()=>show(hs+1),5500)}
 play();
 $("#more").onclick=()=>{shown+=BLOCO;fit()};
+$("#less").onclick=()=>{shown=BLOCO;fit();$("#fotografia").scrollIntoView()};
 $("#dots").addEventListener("click",e=>{const h=e.target.closest("[data-h]");if(h){show(+h.dataset.h);play()}});
 
 const BLOCO=6;let shown=BLOCO,CD=[];
@@ -239,7 +240,7 @@ function fit(){
   if($("#home").hidden)return;
   const g=$("#covers"),b=$("#more"),N=CD.length;
   g.innerHTML=CD.slice(0,shown).map(([a,i])=>card(a,i,false)).join("");
-  b.hidden=N<=shown;b.textContent="Mostrar mais";
+  b.hidden=N<=shown;$("#less").hidden=shown<=BLOCO;
 }
 /* Álbuns fixados no começo da aba "Todos", nesta ordem (use o título exato do álbum). */
 const FIXOS=["Anitta","Elisa Soares","4am Culture"];
@@ -259,11 +260,12 @@ $("#vids").innerHTML=V.slice(0,shownV).map((v,i)=>{
 if(v.serie)return`<article><a class="m vd" href="#serie-${i}" aria-label="Abrir série: ${v.t}"><div class="sc" style="width:100%;height:100%;--n:${v.serie.length}">${v.thumb?`<img src="${v.thumb}" alt="" style="grid-column:1/-1">`:v.serie.map((u,j)=>`<i data-st="${i}-${j}"></i>`).join("")}</div><b class="bd">${v.serie.length} vídeos</b></a><h3>${v.t}</h3><p>${v.d}</p></article>`;
 const t=v.thumb||(yt(v.url)?`https://i.ytimg.com/vi/${yt(v.url)}/hqdefault.jpg`:"");
 return`<article><button class="m vd${v.url?" v":""}" data-v="${i}" aria-label="Assistir: ${v.t}">${t?`<img src="${t}" alt="" loading="lazy">`:`<span>Seu vídeo aqui</span>`}</button><h3>${v.t}</h3><p>${v.d}</p></article>`}).join("");
-$("#morev").hidden=V.length<=shownV;
+$("#morev").hidden=V.length<=shownV;$("#lessv").hidden=shownV<=BLOCO;
 V.slice(0,shownV).forEach((v,i)=>{
  if(v.serie){if(!v.thumb)v.serie.forEach((u,j)=>vt(u,src=>{const e=$(`[data-st="${i}-${j}"]`);if(e)e.innerHTML=`<img src="${src}" alt="" loading="lazy">`}));return}
  if(!v.thumb)vt(v.url,src=>{const e=$(`[data-v="${i}"]`);if(e)e.innerHTML=`<img src="${src}" alt="" loading="lazy">`})})}
 $("#morev").onclick=()=>{shownV+=BLOCO;renderV()};
+$("#lessv").onclick=()=>{shownV=BLOCO;renderV();$("#video").scrollIntoView()};
 renderV();
 
 function route(){
