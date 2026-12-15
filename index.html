@@ -254,8 +254,11 @@ function fit(){
 }
 /* Álbuns fixados no começo da aba "Todos", nesta ordem (use o título exato do álbum). */
 const FIXOS=["Anitta","Vitoria Zilli","Elisa Soares","4am Culture"];
+/* Álbuns fixados no começo de cada aba de categoria (os demais seguem a ordem de entrada). */
+const FIXOS_CAT={"Formatura":["Elisa Soares","Vitoria Zilli"]};
 function covers(cat){CD=A.map((a,i)=>[a,i]).filter(([a])=>!cat||a.cat===cat);
-  if(!cat){const p=t=>{const k=FIXOS.indexOf(t);return k<0?FIXOS.length:k};CD=CD.map((x,j)=>[x,j]).sort((u,v)=>p(u[0][0].t)-p(v[0][0].t)||u[1]-v[1]).map(x=>x[0])}
+  const F=cat?(FIXOS_CAT[cat]||[]):FIXOS;
+  if(F.length){const p=t=>{const k=F.indexOf(t);return k<0?F.length:k};CD=CD.map((x,j)=>[x,j]).sort((u,v)=>p(u[0][0].t)-p(v[0][0].t)||u[1]-v[1]).map(x=>x[0])}
   tudo=!!cat;shown=BLOCO;fit()}
 $("#chips").innerHTML=["Todos",...new Set(A.map(a=>a.cat))].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${i?c:""}">${c}</button>`).join("");
 covers("");
