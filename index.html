@@ -255,7 +255,8 @@ function fit(){
 /* Álbuns fixados no começo da aba "Todos", nesta ordem (use o título exato do álbum). */
 const FIXOS=["Anitta","Vitoria Zilli","Elisa Soares","4am Culture"];
 /* Álbuns fixados no começo de cada aba de categoria (os demais seguem a ordem de entrada). */
-const FIXOS_CAT={"Formatura":["Elisa Soares","Vitoria Zilli"]};
+const FIXOS_CAT={"Formatura":["Elisa Soares","Vitoria Zilli"],
+  "Eventos":["Anitta","Banrisul Expointer","Mescla Bar","91 Anos St Antonio","Baddie Loma RIC","Saint Patrick's de Porto Alegre","4am Culture","Corre Preto","Flying Fish","Grupo Case"]};
 function covers(cat){CD=A.map((a,i)=>[a,i]).filter(([a])=>!cat||a.cat===cat);
   const F=cat?(FIXOS_CAT[cat]||[]):FIXOS;
   if(F.length){const p=t=>{const k=F.indexOf(t);return k<0?F.length:k};CD=CD.map((x,j)=>[x,j]).sort((u,v)=>p(u[0][0].t)-p(v[0][0].t)||u[1]-v[1]).map(x=>x[0])}
